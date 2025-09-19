@@ -1,0 +1,38 @@
+/* --- ドロップダウンメニュー --- */
+.dropdown-menu {
+    position: absolute;
+    top: 40px;
+    right: 10px;
+    background-color: white;
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-md);
+    z-index: 100;
+    width: 180px;
+    overflow: hidden;
+    display: none;
+    border: 1px solid var(--border-color);
+}
+
+.dropdown-menu button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    width: 100%;
+    padding: 10px 15px;
+    text-align: left;
+    font-size: 0.95em;
+    cursor: pointer;
+}
+
+.dropdown-menu button:hover {
+    background-color: #f3f4f6;
+}
+
+.dropdown-divider {
+    height: 1px;
+    background-color: var(--border-color);
+    margin: 4px 0;
+}
