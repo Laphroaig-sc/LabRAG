@@ -29,7 +29,6 @@ export function renderHistoryList() {
         const moreBtn = createMoreButton(conv.id);
         li.appendChild(moreBtn);
 
-        li.dataset.clickHandler = 'loadConversation';
         chatHistoryList.appendChild(li);
     });
 }
@@ -38,21 +37,39 @@ function createMoreButton(convId) {
     const moreBtn = document.createElement('button');
     moreBtn.className = 'more-btn';
     moreBtn.innerHTML = '<i class="fas fa-ellipsis-h"></i>';
-    moreBtn.dataset.clickHandler = 'showDropdown';
-    moreBtn.dataset.id = convId;
     return moreBtn;
 }
 
 export function loadConversationMessages(conversation) {
     chatBox.innerHTML = '';
     if (conversation.history.length === 0) {
-        addChatMessage('こんにちは！どのようなご用件でしょうか？', 'assistant');
+        showWelcomeMessage();
     } else {
         conversation.history.forEach(msg => addChatMessage(msg.content, msg.role));
     }
 }
 
+function showWelcomeMessage() {
+    const welcomeDiv = document.createElement('div');
+    welcomeDiv.className = 'welcome-message';
+    welcomeDiv.innerHTML = `
+        <div class="welcome-icon">
+            <i class="fas fa-comments"></i>
+        </div>
+        <h2>こんにちは！</h2>
+        <p>社内の手続きや規則について何でもお聞きください。<br>
+        例：「有給の申請方法は？」「会議室の予約方法を教えて」</p>
+    `;
+    chatBox.appendChild(welcomeDiv);
+}
+
 export function addChatMessage(text, role) {
+    // ウェルカムメッセージを削除
+    const welcomeMessage = chatBox.querySelector('.welcome-message');
+    if (welcomeMessage) {
+        welcomeMessage.remove();
+    }
+
     const messageElement = document.createElement('div');
     messageElement.classList.add('message', `${role}-message`);
 
@@ -98,6 +115,11 @@ export function showDropdownMenu(button, convId) {
     const menu = createDropdownMenu(convId);
     button.parentElement.appendChild(menu);
     menu.style.display = 'block';
+    
+    // 次のフレームで show クラスを追加してアニメーションを実行
+    requestAnimationFrame(() => {
+        menu.classList.add('show');
+    });
 
     setTimeout(() => {
         document.addEventListener('click', closeAllDropdowns, { once: true });

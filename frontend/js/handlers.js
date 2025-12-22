@@ -19,13 +19,19 @@ export function handleHistoryItemClick(e) {
     if (!li) return;
 
     const target = e.target;
-    const handler = target.dataset.clickHandler || target.closest('[data-click-handler]')?.dataset.clickHandler;
-    const id = target.dataset.id || target.closest('[data-id]')?.dataset.id;
-
-    if (handler === 'showDropdown') {
+    const moreBtn = target.closest('.more-btn');
+    
+    // 3点ボタン（more-btn）がクリックされた場合
+    if (moreBtn) {
         e.stopPropagation();
-        showDropdownMenu(target.closest('.more-btn'), id);
-    } else if (handler === 'loadConversation' && id !== currentConversationId) {
+        const convId = li.dataset.id;
+        showDropdownMenu(moreBtn, convId);
+        return;
+    }
+    
+    // その他の部分がクリックされた場合は会話を読み込み
+    const id = li.dataset.id;
+    if (id && id !== currentConversationId) {
         setCurrentConversationId(id);
         renderHistoryList();
     }

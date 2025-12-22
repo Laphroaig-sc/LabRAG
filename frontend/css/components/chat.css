@@ -1,81 +1,173 @@
 /* --- チャットエリア --- */
 #chat-box {
-    flex-grow: 1;
+    flex: 1;
     overflow-y: auto;
-    padding: 30px 40px;
+    padding: 32px;
     display: flex;
     flex-direction: column;
-    gap: 25px;
+    gap: 24px;
+    scroll-behavior: smooth;
 }
 
+/* ウェルカムメッセージ */
+.welcome-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 48px 24px;
+    max-width: 600px;
+    margin: 0 auto;
+    min-height: 300px;
+}
+
+.welcome-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-lg);
+}
+
+.welcome-icon i {
+    font-size: 32px;
+    color: white;
+}
+
+.welcome-message h2 {
+    margin: 0 0 16px 0;
+    font-size: var(--font-size-2xl);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.welcome-message p {
+    margin: 0;
+    font-size: var(--font-size-base);
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+/* メッセージ */
 .message {
-    max-width: 75%;
-    padding: 12px 20px;
-    border-radius: var(--border-radius-lg);
+    max-width: 70%;
+    padding: 16px 20px;
+    border-radius: var(--border-radius-xl);
     line-height: 1.6;
     word-wrap: break-word;
-    box-shadow: var(--shadow-sm);
+    position: relative;
+    animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .user-message {
-    background-color: var(--theme-color);
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
     color: white;
     align-self: flex-end;
     border-bottom-right-radius: var(--border-radius-sm);
+    box-shadow: var(--shadow-md);
 }
 
 .assistant-message {
-    background-color: #F3F4F6; /* 少し色をつけた背景 */
-    color: var(--text-color);
+    background-color: var(--header-bg);
+    color: var(--text-primary);
     align-self: flex-start;
     border: 1px solid var(--border-color);
     border-bottom-left-radius: var(--border-radius-sm);
+    box-shadow: var(--shadow-sm);
+}
+
+/* 入力エリア */
+.chat-input-container {
+    border-top: 1px solid var(--border-color);
+    background-color: var(--header-bg);
+    padding: 24px 32px;
 }
 
 #chat-form {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.input-wrapper {
     display: flex;
-    padding: 20px;
-    border-top: 1px solid var(--border-color);
-    background-color: #F9FAFB; /* フォームエリアに背景色を設定 */
-    align-items: center;
-    gap: 10px;
+    align-items: flex-end;
+    gap: 12px;
+    background-color: white;
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-xl);
+    padding: 12px 16px;
+    transition: all var(--transition-normal);
+    box-shadow: var(--shadow-sm);
+}
+
+.input-wrapper:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
 #chat-input {
-    flex-grow: 1;
-    border: 1px solid #D1D5DB;
-    border-radius: var(--border-radius-md);
-    padding: 12px 15px;
-    font-size: 1em;
+    flex: 1;
+    border: none;
+    padding: 8px 4px;
+    font-size: var(--font-size-base);
     resize: none;
-    max-height: 150px;
+    max-height: 120px;
     overflow-y: auto;
-    background-color: white;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    background: transparent;
+    color: var(--text-primary);
+    line-height: 1.5;
 }
 
-#chat-input:focus {
-    outline: none;
-    border-color: var(--theme-color);
-    box-shadow: 0 0 0 3px rgba(59, 130, 235, 0.2);
+#chat-input::placeholder {
+    color: var(--text-muted);
 }
-
 
 #chat-form button {
-    background-color: var(--theme-color);
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
     color: white;
     border: none;
-    width: 48px;
-    height: 48px;
-    font-size: 1.2em;
-    border-radius: var(--border-radius-md);
+    width: 44px;
+    height: 44px;
+    font-size: var(--font-size-lg);
+    border-radius: 50%;
     cursor: pointer;
-    transition: background-color 0.2s;
-    flex-shrink: 0; /* ボタンが縮まないようにする */
+    transition: all var(--transition-normal);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-md);
 }
 
-#chat-form button:hover {
-    background-color: var(--theme-color-hover);
+#chat-form button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+#chat-form button:active {
+    transform: translateY(0);
+}
+
+#chat-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
 }
 
 /* ストリーミング中のカーソル */
@@ -83,8 +175,7 @@
     content: '▋';
     animation: blink 1s step-end infinite;
     margin-left: 2px;
-    color: var(--text-color);
-    opacity: 1;
+    color: var(--primary-color);
 }
 
 @keyframes blink {
@@ -94,21 +185,83 @@
 
 /* 出典 */
 .sources-wrapper {
-    margin-top: 15px;
-    border-top: 1px solid var(--border-color);
-    padding-top: 10px;
+    margin-top: 16px;
+    border-top: 1px solid var(--border-light);
+    padding-top: 12px;
 }
+
 .sources-expander summary {
     cursor: pointer;
-    font-size: 0.9em;
+    font-size: var(--font-size-sm);
     font-weight: 500;
-    color: var(--subtle-text-color);
+    color: var(--text-secondary);
+    padding: 4px 0;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
+
+.sources-expander summary::before {
+    content: '📚';
+    font-size: var(--font-size-sm);
+}
+
 .source-item {
-    font-size: 0.85em;
-    border-left: 3px solid var(--border-color);
-    padding-left: 10px;
-    margin: 10px 0;
+    font-size: var(--font-size-sm);
+    border-left: 3px solid var(--accent-color);
+    padding: 8px 0 8px 12px;
+    margin: 8px 0;
     white-space: pre-wrap;
-    color: var(--subtle-text-color);
+    color: var(--text-secondary);
+    background-color: rgba(16, 185, 129, 0.05);
+    border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+    #chat-box {
+        padding: 20px 16px;
+        gap: 20px;
+    }
+    
+    .welcome-message {
+        padding: 32px 16px;
+        min-height: 250px;
+    }
+    
+    .welcome-icon {
+        width: 64px;
+        height: 64px;
+    }
+    
+    .welcome-icon i {
+        font-size: 24px;
+    }
+    
+    .welcome-message h2 {
+        font-size: var(--font-size-xl);
+    }
+    
+    .welcome-message p {
+        font-size: var(--font-size-sm);
+    }
+    
+    .message {
+        max-width: 85%;
+        padding: 12px 16px;
+    }
+    
+    .chat-input-container {
+        padding: 16px 20px;
+    }
+    
+    .input-wrapper {
+        padding: 10px 12px;
+    }
+    
+    #chat-form button {
+        width: 40px;
+        height: 40px;
+    }
 }
